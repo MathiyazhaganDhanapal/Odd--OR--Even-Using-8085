@@ -1,3 +1,5 @@
+# To check whether a given 8-bit number is odd or even-Using-8085
+
 ## Aim:
 To write an 8085 microprocessor program to check whether a given 8-bit number is odd or even.
 ## Apparatus Required:
@@ -8,8 +10,28 @@ Laptop with an internet connection
 3.	If the result is 0, the number is even; otherwise, it is odd.
 4.	Store the result in a specific memory location (odd or even flag).
 ## Program:
+~~~
+; Program: Check Odd or Even
+; Input  : Number is stored at 2050H
+; Output : If number is even -> 01 stored at 2051H
+;          If number is odd  -> 00 stored at 2051H
 
+LDA 2050H       ; Load number from memory into accumulator
+ANI 01H         ; Mask all bits except LSB (A = A AND 01H)
+JZ EVEN         ; If Zero Flag = 1 → Number is even
+
+; If odd
+MVI A,00H       ; Load 00 into accumulator
+STA 2051H       ; Store result (Odd)
+HLT             ; Stop program
+
+EVEN: 
+MVI A,01H       ; Load 01 into accumulator
+STA 2051H       ; Store result (Even)
+HLT             ; Stop program
+~~~
 ## Output:
+<img width="1917" height="917" alt="image" src="https://github.com/user-attachments/assets/f8a45d77-fff6-4d77-a9e7-18a25b515582" />
 
 ## Result:
 The 8085 microprocessor successfully checks whether a given number is odd or even and stores the result in memory.
